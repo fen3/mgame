@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>贪吃蛇 · Phaser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="back-link" href="../../index.html">← 游戏厅</a>
+    <main id="shell">
+      <div id="game"></div>
+      <div id="touch-controls" aria-label="触控操作">
+        <button type="button" class="tbtn" data-action="up" aria-label="向上">↑</button>
+        <button type="button" class="tbtn" data-action="pause" aria-label="暂停或继续">暂停</button>
+        <button type="button" class="tbtn" data-action="left" aria-label="向左">←</button>
+        <button type="button" class="tbtn" data-action="down" aria-label="向下">↓</button>
+        <button type="button" class="tbtn" data-action="right" aria-label="向右">→</button>
+      </div>
+      <p class="hint">↑ ↓ ← → / WASD 转向 · P 暂停 · R 重开 · M 静音</p>
+    </main>
+
+    <script src="../../vendor/phaser.min.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

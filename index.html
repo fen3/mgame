@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MGAME · 浏览器小游戏合集，打开即玩" />
+    <title>MGAME · 浏览器小游戏</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="logo" aria-hidden="true">
+          <span class="c1"></span>
+          <span class="c2"></span>
+          <span class="c3"></span>
+          <span class="c4"></span>
+        </div>
+        <div>
+          <h1>MGAME</h1>
+          <p>浏览器小游戏合集 · 打开即玩</p>
+        </div>
+      </header>
+
+      <main class="games">
+        <a class="game-card" href="games/tetris/index.html">
+          <div class="thumb">
+            <span class="badge">Phaser 3</span>
+            <svg viewBox="0 0 200 160" role="img" aria-label="俄罗斯方块预览">
+              <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#2a3d60" stroke-opacity="0.45" />
+                </pattern>
+                <g id="blk">
+                  <rect x="2" y="2" width="16" height="16" rx="4" fill="currentColor" />
+                  <rect
+                    x="4"
+                    y="4"
+                    width="12"
+                    height="6"
+                    rx="2"
+                    fill="#ffffff"
+                    fill-opacity="0.22"
+                  />
+                </g>
+              </defs>
+              <rect width="200" height="160" fill="#0b1424" />
+              <rect width="200" height="160" fill="url(#grid)" />
+              <g>
+                <use href="#blk" x="0" y="140" style="color: #4f7cff" />
+                <use href="#blk" x="20" y="140" style="color: #4f7cff" />
+                <use href="#blk" x="40" y="140" style="color: #ff9f1c" />
+                <use href="#blk" x="60" y="140" style="color: #2ecc71" />
+                <use href="#blk" x="80" y="140" style="color: #2ecc71" />
+                <use href="#blk" x="120" y="140" style="color: #ffd43b" />
+                <use href="#blk" x="140" y="140" style="color: #ffd43b" />
+                <use href="#blk" x="160" y="140" style="color: #b06bff" />
+                <use href="#blk" x="180" y="140" style="color: #b06bff" />
+                <use href="#blk" x="0" y="120" style="color: #4f7cff" />
+                <use href="#blk" x="20" y="120" style="color: #ff9f1c" />
+                <use href="#blk" x="40" y="120" style="color: #ff9f1c" />
+                <use href="#blk" x="60" y="120" style="color: #2ecc71" />
+                <use href="#blk" x="160" y="120" style="color: #b06bff" />
+                <use href="#blk" x="40" y="100" style="color: #ff4d6d" />
+                <use href="#blk" x="60" y="100" style="color: #ff4d6d" />
+                <use href="#blk" x="160" y="100" style="color: #b06bff" />
+                <use href="#blk" x="100" y="40" style="color: #b06bff" />
+                <use href="#blk" x="80" y="60" style="color: #b06bff" />
+                <use href="#blk" x="100" y="60" style="color: #b06bff" />
+                <use href="#blk" x="120" y="60" style="color: #b06bff" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2>俄罗斯方块</h2>
+              <span class="arrow">→</span>
+            </div>
+            <p>经典方块消除玩法，带暂存、幽灵落点、消行特效与等级加速。</p>
+            <div class="tags">
+              <span>键盘</span>
+              <span>触控</span>
+              <span>单人</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="game-card" href="games/snake/index.html">
+          <div class="thumb">
+            <span class="badge">Phaser 3</span>
+            <svg viewBox="0 0 200 160" role="img" aria-label="贪吃蛇预览">
+              <defs>
+                <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#2a3d60" stroke-opacity="0.45" />
+                </pattern>
+                <g id="blk2">
+                  <rect x="2" y="2" width="16" height="16" rx="4" fill="currentColor" />
+                  <rect
+                    x="4"
+                    y="4"
+                    width="12"
+                    height="6"
+                    rx="2"
+                    fill="#ffffff"
+                    fill-opacity="0.22"
+                  />
+                </g>
+              </defs>
+              <rect width="200" height="160" fill="#0b1424" />
+              <rect width="200" height="160" fill="url(#grid2)" />
+              <g>
+                <use href="#blk2" x="100" y="60" style="color: #7dffa8" />
+                <use href="#blk2" x="80" y="60" style="color: #4ee08b" />
+                <use href="#blk2" x="60" y="60" style="color: #3ed47f" />
+                <use href="#blk2" x="60" y="80" style="color: #35cc77" />
+                <use href="#blk2" x="60" y="100" style="color: #2ec06d" />
+                <use href="#blk2" x="80" y="100" style="color: #29b465" />
+                <use href="#blk2" x="100" y="100" style="color: #239f58" />
+                <use href="#blk2" x="100" y="120" style="color: #1d8a4b" />
+                <use href="#blk2" x="100" y="140" style="color: #177440" />
+                <circle cx="110" cy="65" r="1.8" fill="#08301f" />
+                <circle cx="110" cy="73" r="1.8" fill="#08301f" />
+                <circle cx="168" cy="68" r="8" fill="#ff4d6d" />
+                <circle cx="165" cy="64" r="2" fill="#ffffff" fill-opacity="0.55" />
+                <ellipse cx="172" cy="58" rx="4" ry="2" fill="#3ddc84" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2>贪吃蛇</h2>
+              <span class="arrow">→</span>
+            </div>
+            <p>控制小蛇吃掉果实，别撞墙，也别咬到自己的尾巴。</p>
+            <div class="tags">
+              <span>键盘</span>
+              <span>触控</span>
+              <span>休闲</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="game-card pending">
+          <div class="thumb pending-thumb"><span>+</span></div>
+          <div class="card-body">
+            <div class="card-head"><h2>更多游戏</h2></div>
+            <p>新游戏正在制作中，敬请期待。</p>
+            <div class="tags"><span>筹备中</span></div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">用 Phaser.js 构建 · 更多游戏陆续上线</footer>
+    </div>
+  </body>
+</html>

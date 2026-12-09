@@ -1,0 +1,22 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+.trae-html-share-packages/
+
+# 本地临时文件与日志
+.screenshots/
+.tmp-*
+*.log
+
+# 敏感配置
+.env
+.env.local
