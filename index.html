@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>俄罗斯方块 · Phaser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="shell">
+      <div id="game"></div>
+      <div id="touch-controls" aria-label="触控操作">
+        <button type="button" class="tbtn" data-action="hold" aria-label="暂存方块">暂存</button>
+        <button type="button" class="tbtn" data-action="rotate-ccw" aria-label="逆时针旋转">↺</button>
+        <button type="button" class="tbtn" data-action="rotate-cw" aria-label="顺时针旋转">↻</button>
+        <button type="button" class="tbtn" data-action="pause" aria-label="暂停或继续">暂停</button>
+        <button type="button" class="tbtn" data-action="left" aria-label="向左移动">←</button>
+        <button type="button" class="tbtn" data-action="down" aria-label="软降">↓</button>
+        <button type="button" class="tbtn" data-action="right" aria-label="向右移动">→</button>
+        <button type="button" class="tbtn tbtn-hard" data-action="hard" aria-label="硬降">落</button>
+      </div>
+      <p class="hint">
+        ← → 移动 · ↓ 软降 · ↑ / X 旋转 · Z 逆旋 · 空格 硬降 · C 暂存 · P 暂停 · R 重开 · M 静音
+      </p>
+    </main>
+
+    <script src="vendor/phaser.min.js"></script>
+    <script src="js/tetris-core.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
