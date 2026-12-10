@@ -165,30 +165,6 @@ body {
   color: #8aa6cf;
 }
 
-/* ---------------- 占位卡片 ---------------- */
-
-.pending {
-  border-style: dashed;
-}
-
-.pending-thumb {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 16px 16px 0;
-  padding: 0;
-  aspect-ratio: 5 / 4;
-  border: 1px dashed rgba(90, 140, 220, 0.35);
-  border-radius: 14px;
-  background: none;
-}
-
-.pending-thumb span {
-  font-size: 34px;
-  font-weight: 300;
-  color: #3f5779;
-}
-
 /* ---------------- 页脚 ---------------- */
 
 .footer {

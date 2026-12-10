@@ -140,14 +140,60 @@
           </div>
         </a>
 
-        <div class="game-card pending">
-          <div class="thumb pending-thumb"><span>+</span></div>
-          <div class="card-body">
-            <div class="card-head"><h2>更多游戏</h2></div>
-            <p>新游戏正在制作中，敬请期待。</p>
-            <div class="tags"><span>筹备中</span></div>
+        <a class="game-card" href="games/minesweeper/index.html">
+          <div class="thumb">
+            <span class="badge">Phaser 3</span>
+            <svg viewBox="0 0 200 160" role="img" aria-label="扫雷预览">
+              <defs>
+                <pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <rect width="20" height="20" fill="#0b1424" />
+                  <rect x="2" y="2" width="16" height="16" rx="4" fill="#1b2c4a" />
+                  <rect x="4" y="4" width="12" height="5" rx="2" fill="#ffffff" fill-opacity="0.08" />
+                </pattern>
+                <pattern id="revealed" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <rect width="20" height="20" fill="#0c1626" />
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1b2c47" />
+                </pattern>
+              </defs>
+              <rect width="200" height="160" fill="url(#tile)" />
+              <rect x="40" y="40" width="100" height="80" fill="url(#revealed)" />
+              <g font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                <text x="50" y="54" fill="#7cc4ff">1</text>
+                <text x="70" y="54" fill="#5ee08a">2</text>
+                <text x="90" y="54" fill="#7cc4ff">1</text>
+                <text x="110" y="54" fill="#7cc4ff">1</text>
+                <text x="50" y="74" fill="#7cc4ff">1</text>
+                <text x="70" y="74" fill="#ff8a7a">3</text>
+                <text x="90" y="74" fill="#5ee08a">2</text>
+                <text x="110" y="74" fill="#5ee08a">2</text>
+                <text x="70" y="94" fill="#7cc4ff">1</text>
+                <text x="90" y="94" fill="#5ee08a">2</text>
+                <text x="110" y="94" fill="#7cc4ff">1</text>
+                <text x="70" y="114" fill="#7cc4ff">1</text>
+                <text x="90" y="114" fill="#7cc4ff">1</text>
+              </g>
+              <g>
+                <rect x="149" y="43" width="2.5" height="20" fill="#d9e3f5" />
+                <path d="M 152 43 L 162 48 L 152 53 Z" fill="#ff5a6e" />
+                <rect x="143" y="63" width="15" height="4" rx="2" fill="#7f93b5" />
+                <circle cx="150" cy="110" r="7" fill="#05080d" />
+                <circle cx="147.6" cy="107.6" r="2" fill="#ffffff" fill-opacity="0.8" />
+              </g>
+            </svg>
           </div>
-        </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2>扫雷</h2>
+              <span class="arrow">→</span>
+            </div>
+            <p>翻开安全格子，标出全部地雷，别踩到它。</p>
+            <div class="tags">
+              <span>鼠标</span>
+              <span>触控</span>
+              <span>益智</span>
+            </div>
+          </div>
+        </a>
       </main>
 
       <footer class="footer">用 Phaser.js 构建 · 更多游戏陆续上线</footer>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>扫雷 · Phaser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="back-link" href="../../index.html">← 游戏厅</a>
+    <main id="shell">
+      <div id="game"></div>
+      <div id="touch-controls" aria-label="触控操作">
+        <button type="button" class="tbtn" data-action="flag" aria-label="切换插旗模式">插旗</button>
+        <button type="button" class="tbtn" data-action="restart" aria-label="重新开始">重开</button>
+      </div>
+      <p class="hint">左键翻开 · 右键插旗 · 点击数字快速展开 · R 重开 · M 静音</p>
+    </main>
+
+    <script src="../../vendor/phaser.min.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
