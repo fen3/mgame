@@ -20,3 +20,5 @@ build/
 # 敏感配置
 .env
 .env.local
+
+videos/
