@@ -35,7 +35,7 @@ body {
   width: 720px;
   max-width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 84vh;
+  max-height: 76vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,6 +78,51 @@ body {
   letter-spacing: 0.4px;
   color: #6b7f9e;
   text-align: center;
+}
+
+/* ---------------- 难度切换 ---------------- */
+
+#difficulty {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 160, 230, 0.2);
+  background: rgba(14, 22, 40, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dbtn {
+  min-width: 76px;
+  height: 34px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #7f95b8;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dbtn:hover,
+.dbtn:focus-visible {
+  color: #cfe0ff;
+  outline: none;
+}
+
+.dbtn.active {
+  background: linear-gradient(180deg, rgba(62, 104, 178, 0.95), rgba(34, 58, 104, 0.95));
+  color: #eaf3ff;
+  box-shadow:
+    0 0 0 1px rgba(140, 190, 255, 0.35),
+    0 6px 18px rgba(30, 70, 160, 0.35);
 }
 
 /* ---------------- 移动端触控 ---------------- */
@@ -126,7 +171,20 @@ body {
   }
 
   #game {
-    max-height: 62vh;
+    max-height: 58vh;
+  }
+
+  #difficulty {
+    width: min(100%, 320px);
+    justify-content: stretch;
+  }
+
+  .dbtn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 42px;
+    padding: 0;
+    font-size: 15px;
   }
 
   #touch-controls {

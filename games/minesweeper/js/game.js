@@ -2,16 +2,51 @@
 (function () {
   'use strict';
 
-  const COLS = 9;
-  const ROWS = 9;
-  const MINES = 10;
-  const CELL = 60;
-  const BOARD_X = 90;
-  const BOARD_Y = 148;
-  const BOARD_W = COLS * CELL;
-  const BOARD_H = ROWS * CELL;
   const GAME_W = 720;
   const GAME_H = 720;
+
+  /* 经典三档难度：初级 9×9 / 10 雷，中级 16×16 / 40 雷，高级 30×16 / 99 雷 */
+  const LEVELS = {
+    easy: { label: '低', cols: 9, rows: 9, mines: 10 },
+    medium: { label: '中', cols: 16, rows: 16, mines: 40 },
+    hard: { label: '高', cols: 30, rows: 16, mines: 99 },
+  };
+  const LEVEL_ORDER = ['easy', 'medium', 'hard'];
+  const LEVEL_KEY = 'mgame.minesweeper.level';
+
+  /* 棋盘可用区域：HUD 之下、提示语之上，格子尺寸按难度自适应 */
+  const AREA = { x: 30, y: 138, w: 660, h: 552 };
+
+  let COLS = 9;
+  let ROWS = 9;
+  let MINES = 10;
+  let CELL = 60;
+  let BOARD_X = 90;
+  let BOARD_Y = 148;
+  let BOARD_W = COLS * CELL;
+  let BOARD_H = ROWS * CELL;
+
+  let currentLevel = 'easy';
+  try {
+    const saved = localStorage.getItem(LEVEL_KEY);
+    if (saved && LEVELS[saved]) currentLevel = saved;
+  } catch (e) {
+    /* 忽略读取失败，退回默认难度 */
+  }
+
+  function applyGeometry() {
+    const cfg = LEVELS[currentLevel];
+    COLS = cfg.cols;
+    ROWS = cfg.rows;
+    MINES = cfg.mines;
+    CELL = Math.floor(Math.min(AREA.w / COLS, AREA.h / ROWS));
+    BOARD_W = COLS * CELL;
+    BOARD_H = ROWS * CELL;
+    BOARD_X = Math.round(AREA.x + (AREA.w - BOARD_W) / 2);
+    BOARD_Y = Math.round(AREA.y + (AREA.h - BOARD_H) / 2);
+  }
+
+  applyGeometry();
 
   const FONT = '"Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
 
@@ -101,6 +136,7 @@
     }
 
     create() {
+      applyGeometry();
       this.cameras.main.setBackgroundColor('#070b13');
       this.drawBackground();
       this.buildHud();
@@ -108,7 +144,7 @@
       this.boardGfx = this.add.graphics().setDepth(2);
       this.buildCellTexts();
 
-      this.makeSparkTexture();
+      if (!this.textures.exists('spark')) this.makeSparkTexture();
       this.sparks = this.add
         .particles(0, 0, 'spark', {
           tint: 0xffa14d,
@@ -128,10 +164,14 @@
       this.keys = this.input.keyboard.addKeys({
         r: Phaser.Input.Keyboard.KeyCodes.R,
         m: Phaser.Input.Keyboard.KeyCodes.M,
+        one: Phaser.Input.Keyboard.KeyCodes.ONE,
+        two: Phaser.Input.Keyboard.KeyCodes.TWO,
+        three: Phaser.Input.Keyboard.KeyCodes.THREE,
       });
       this.prevDown = {};
 
       this.bindTouchControls();
+      this.bindDifficulty();
       this.input.mouse.disableContextMenu();
 
       this.input.keyboard.on('keydown', function () {
@@ -185,20 +225,25 @@
       title.setShadow(0, 4, 'rgba(0,0,0,0.55)', 8);
 
       this.add
-        .text(360, 66, '9 × 9 · 10 颗地雷', {
-          fontFamily: FONT,
-          fontSize: '12px',
-          color: '#6f86ab',
-        })
+        .text(
+          360,
+          66,
+          COLS + ' × ' + ROWS + ' · ' + MINES + ' 颗地雷 · ' + LEVELS[currentLevel].label + '难度',
+          {
+            fontFamily: FONT,
+            fontSize: '12px',
+            color: '#6f86ab',
+          }
+        )
         .setOrigin(0.5)
         .setDepth(3);
 
       const mineLabel = this.add
-        .text(90, 100, '剩余雷数', { fontFamily: FONT, fontSize: '11px', color: '#6f86ab' })
+        .text(BOARD_X, 100, '剩余雷数', { fontFamily: FONT, fontSize: '11px', color: '#6f86ab' })
         .setDepth(3);
       mineLabel.setLetterSpacing(2);
       this.mineText = this.add
-        .text(90, 116, String(MINES), {
+        .text(BOARD_X, 116, String(MINES), {
           fontFamily: FONT,
           fontSize: '22px',
           fontStyle: 'bold',
@@ -208,12 +253,12 @@
       this.mineText.setShadow(0, 3, 'rgba(0,0,0,0.6)', 6);
 
       const timeLabel = this.add
-        .text(630, 100, '用时', { fontFamily: FONT, fontSize: '11px', color: '#6f86ab' })
+        .text(BOARD_X + BOARD_W, 100, '用时', { fontFamily: FONT, fontSize: '11px', color: '#6f86ab' })
         .setOrigin(1, 0)
         .setDepth(3);
       timeLabel.setLetterSpacing(2);
       this.timeText = this.add
-        .text(630, 116, '0s', {
+        .text(BOARD_X + BOARD_W, 116, '0s', {
           fontFamily: FONT,
           fontSize: '22px',
           fontStyle: 'bold',
@@ -241,7 +286,7 @@
           const t = this.add
             .text(BOARD_X + x * CELL + CELL / 2, BOARD_Y + y * CELL + CELL / 2, '', {
               fontFamily: FONT,
-              fontSize: '26px',
+              fontSize: Math.max(11, Math.round(CELL * 0.44)) + 'px',
               fontStyle: 'bold',
               color: '#ffffff',
             })
@@ -508,10 +553,46 @@
             this.restart();
           }
         };
-        btn.addEventListener('pointerdown', press);
-        btn.addEventListener('contextmenu', (e) => e.preventDefault());
+        btn.onpointerdown = press;
+        btn.oncontextmenu = (e) => e.preventDefault();
       }
       this.flagButton = document.querySelector('#touch-controls [data-action="flag"]');
+    }
+
+    bindDifficulty() {
+      const buttons = document.querySelectorAll('#difficulty [data-level]');
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        const lv = btn.getAttribute('data-level');
+        btn.onpointerdown = (e) => {
+          e.preventDefault();
+          Sfx.init();
+          this.setLevel(lv);
+        };
+        btn.oncontextmenu = (e) => e.preventDefault();
+      }
+      this.syncDifficultyButtons();
+    }
+
+    syncDifficultyButtons() {
+      const buttons = document.querySelectorAll('#difficulty [data-level]');
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        const active = btn.getAttribute('data-level') === currentLevel;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+    }
+
+    setLevel(lv) {
+      if (!LEVELS[lv] || lv === currentLevel) return;
+      currentLevel = lv;
+      try {
+        localStorage.setItem(LEVEL_KEY, lv);
+      } catch (e) {
+        /* 忽略写入失败 */
+      }
+      this.scene.restart();
     }
 
     updateModeButton() {
@@ -528,29 +609,31 @@
     /* ---------------- 渲染 ---------------- */
 
     drawFlag(g, cx, cy) {
+      const s = CELL / 60;
       g.fillStyle(0xd9e3f5, 1);
-      g.fillRect(cx - 1, cy - 13, 3, 24);
+      g.fillRect(cx - 1 * s, cy - 13 * s, Math.max(2, 3 * s), 24 * s);
       g.fillStyle(0xff5a6e, 1);
-      g.fillTriangle(cx + 2, cy - 14, cx + 2, cy - 2, cx + 14, cy - 8);
+      g.fillTriangle(cx + 2 * s, cy - 14 * s, cx + 2 * s, cy - 2 * s, cx + 14 * s, cy - 8 * s);
       g.fillStyle(0x7f93b5, 1);
-      g.fillRoundedRect(cx - 8, cy + 10, 17, 4, 2);
+      g.fillRoundedRect(cx - 8 * s, cy + 10 * s, 17 * s, 4 * s, 2 * s);
     }
 
     drawMine(g, cx, cy) {
+      const s = CELL / 60;
       g.fillStyle(0x04070c, 1);
-      g.fillCircle(cx, cy, 11);
-      g.lineStyle(2, 0x0a1220, 1);
+      g.fillCircle(cx, cy, 11 * s);
+      g.lineStyle(Math.max(1, 2 * s), 0x0a1220, 1);
       for (let i = 0; i < 4; i++) {
         const angle = (Math.PI / 4) * (i * 2 + 1);
         g.lineBetween(
-          cx + Math.cos(angle) * 7,
-          cy + Math.sin(angle) * 7,
-          cx + Math.cos(angle) * 16,
-          cy + Math.sin(angle) * 16
+          cx + Math.cos(angle) * 7 * s,
+          cy + Math.sin(angle) * 7 * s,
+          cx + Math.cos(angle) * 16 * s,
+          cy + Math.sin(angle) * 16 * s
         );
       }
       g.fillStyle(0x9fb3d1, 0.85);
-      g.fillCircle(cx - 3, cy - 3, 2.2);
+      g.fillCircle(cx - 3 * s, cy - 3 * s, 2.2 * s);
     }
 
     render() {
@@ -563,6 +646,8 @@
       g.strokeRoundedRect(BOARD_X - 10, BOARD_Y - 10, BOARD_W + 20, BOARD_H + 20, 14);
 
       const showMines = this.state === 'lost';
+      const pad = Math.max(1, Math.round(CELL * 0.035));
+      const rad = Math.max(2, Math.round(CELL * 0.13));
 
       for (let y = 0; y < ROWS; y++) {
         for (let x = 0; x < COLS; x++) {
@@ -573,16 +658,28 @@
 
           if (isRevealed) {
             g.fillStyle(0x0a1320, 1);
-            g.fillRoundedRect(px + 2, py + 2, CELL - 4, CELL - 4, 6);
+            g.fillRoundedRect(px + pad, py + pad, CELL - pad * 2, CELL - pad * 2, rad);
             g.lineStyle(1, 0x172a44, 1);
-            g.strokeRoundedRect(px + 2, py + 2, CELL - 4, CELL - 4, 6);
+            g.strokeRoundedRect(px + pad, py + pad, CELL - pad * 2, CELL - pad * 2, rad);
           } else {
             g.fillStyle(0x24395c, 1);
-            g.fillRoundedRect(px + 2, py + 2, CELL - 4, CELL - 4, 8);
+            g.fillRoundedRect(px + pad, py + pad, CELL - pad * 2, CELL - pad * 2, rad);
             g.fillStyle(0xffffff, 0.1);
-            g.fillRoundedRect(px + 5, py + 5, CELL - 10, (CELL - 10) * 0.36, 5);
+            g.fillRoundedRect(
+              px + pad * 2,
+              py + pad * 2,
+              CELL - pad * 4,
+              (CELL - pad * 4) * 0.36,
+              Math.max(2, rad * 0.7)
+            );
             g.lineStyle(1, 0x3b5b8c, 0.9);
-            g.strokeRoundedRect(px + 2.5, py + 2.5, CELL - 5, CELL - 5, 8);
+            g.strokeRoundedRect(
+              px + pad + 0.5,
+              py + pad + 0.5,
+              CELL - pad * 2 - 1,
+              CELL - pad * 2 - 1,
+              rad
+            );
           }
 
           const cx = px + CELL / 2;
@@ -601,7 +698,7 @@
             const isHit = this.hitCell && this.hitCell.x === x && this.hitCell.y === y;
             if (!isRevealed && isHit) {
               g.fillStyle(0x5a1a26, 1);
-              g.fillRoundedRect(px + 2, py + 2, CELL - 4, CELL - 4, 7);
+              g.fillRoundedRect(px + pad, py + pad, CELL - pad * 2, CELL - pad * 2, rad);
             }
             this.drawMine(g, cx, cy);
           }
@@ -635,6 +732,9 @@
       });
       if (pressed.r) this.restart();
       if (pressed.m) Sfx.toggle();
+      if (pressed.one) this.setLevel('easy');
+      if (pressed.two) this.setLevel('medium');
+      if (pressed.three) this.setLevel('hard');
 
       if (this.state === 'playing') {
         const before = Math.floor(this.elapsed);
