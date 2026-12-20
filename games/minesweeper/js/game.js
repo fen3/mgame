@@ -2,20 +2,21 @@
 (function () {
   'use strict';
 
-  const GAME_W = 720;
-  const GAME_H = 720;
+  /* 画布尺寸随难度变化：高级棋盘更宽，画布随之变宽，避免两侧留白 */
+  let GAME_W = 720;
+  let GAME_H = 720;
 
   /* 经典三档难度：初级 9×9 / 10 雷，中级 16×16 / 40 雷，高级 30×16 / 99 雷 */
   const LEVELS = {
-    easy: { label: '低', cols: 9, rows: 9, mines: 10 },
-    medium: { label: '中', cols: 16, rows: 16, mines: 40 },
-    hard: { label: '高', cols: 30, rows: 16, mines: 99 },
+    easy: { label: '低', cols: 9, rows: 9, mines: 10, width: 720, height: 720 },
+    medium: { label: '中', cols: 16, rows: 16, mines: 40, width: 720, height: 720 },
+    hard: { label: '高', cols: 30, rows: 16, mines: 99, width: 1080, height: 720 },
   };
   const LEVEL_ORDER = ['easy', 'medium', 'hard'];
   const LEVEL_KEY = 'mgame.minesweeper.level';
 
-  /* 棋盘可用区域：HUD 之下、提示语之上，格子尺寸按难度自适应 */
-  const AREA = { x: 30, y: 138, w: 660, h: 552 };
+  /* 棋盘留白：HUD 之下、底部提示之上、左右贴边 */
+  const PAD = { top: 132, bottom: 26, side: 14 };
 
   let COLS = 9;
   let ROWS = 9;
@@ -39,11 +40,15 @@
     COLS = cfg.cols;
     ROWS = cfg.rows;
     MINES = cfg.mines;
-    CELL = Math.floor(Math.min(AREA.w / COLS, AREA.h / ROWS));
+    GAME_W = cfg.width;
+    GAME_H = cfg.height;
+    const availW = GAME_W - PAD.side * 2;
+    const availH = GAME_H - PAD.top - PAD.bottom;
+    CELL = Math.floor(Math.min(availW / COLS, availH / ROWS));
     BOARD_W = COLS * CELL;
     BOARD_H = ROWS * CELL;
-    BOARD_X = Math.round(AREA.x + (AREA.w - BOARD_W) / 2);
-    BOARD_Y = Math.round(AREA.y + (AREA.h - BOARD_H) / 2);
+    BOARD_X = Math.round(PAD.side + (availW - BOARD_W) / 2);
+    BOARD_Y = Math.round(PAD.top + (availH - BOARD_H) / 2);
   }
 
   applyGeometry();
@@ -137,6 +142,10 @@
 
     create() {
       applyGeometry();
+      if (this.scale.width !== GAME_W || this.scale.height !== GAME_H) {
+        this.scale.resize(GAME_W, GAME_H);
+      }
+      this.syncLayout();
       this.cameras.main.setBackgroundColor('#070b13');
       this.drawBackground();
       this.buildHud();
@@ -208,12 +217,12 @@
         g.fillRect(0, (i * GAME_H) / steps, GAME_W, GAME_H / steps + 1);
       }
       g.fillStyle(0x1d3a6b, 0.13);
-      g.fillCircle(360, 420, 330);
+      g.fillCircle(GAME_W / 2, GAME_H * 0.58, Math.min(GAME_W, GAME_H) * 0.46);
     }
 
     buildHud() {
       const title = this.add
-        .text(360, 36, 'MINESWEEPER', {
+        .text(GAME_W / 2, 36, 'MINESWEEPER', {
           fontFamily: FONT,
           fontSize: '24px',
           fontStyle: 'bold',
@@ -226,7 +235,7 @@
 
       this.add
         .text(
-          360,
+          GAME_W / 2,
           66,
           COLS + ' × ' + ROWS + ' · ' + MINES + ' 颗地雷 · ' + LEVELS[currentLevel].label + '难度',
           {
@@ -269,7 +278,7 @@
       this.timeText.setShadow(0, 3, 'rgba(0,0,0,0.6)', 6);
 
       this.hintText = this.add
-        .text(360, 706, '', {
+        .text(GAME_W / 2, GAME_H - 14, '', {
           fontFamily: FONT,
           fontSize: '12px',
           color: '#5f7496',
@@ -302,7 +311,7 @@
       const layer = this.add.container(0, 0).setDepth(20).setVisible(false);
       const dim = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x04070f, 0.74).setOrigin(0);
       const title = this.add
-        .text(360, 306, '', {
+        .text(GAME_W / 2, GAME_H * 0.42, '', {
           fontFamily: FONT,
           fontSize: '44px',
           fontStyle: 'bold',
@@ -311,10 +320,14 @@
         .setOrigin(0.5);
       title.setShadow(0, 0, 'rgba(120,170,255,0.4)', 20);
       const sub = this.add
-        .text(360, 362, '', { fontFamily: FONT, fontSize: '16px', color: '#b7c8e6' })
+        .text(GAME_W / 2, GAME_H * 0.42 + 56, '', {
+          fontFamily: FONT,
+          fontSize: '16px',
+          color: '#b7c8e6',
+        })
         .setOrigin(0.5);
       const tip = this.add
-        .text(360, 408, '点击画面或按 R 重新开始', {
+        .text(GAME_W / 2, GAME_H * 0.42 + 102, '点击画面或按 R 重新开始', {
           fontFamily: FONT,
           fontSize: '14px',
           color: '#7d92b5',
@@ -592,7 +605,24 @@
       } catch (e) {
         /* 忽略写入失败 */
       }
+      applyGeometry();
+      if (this.scale.width !== GAME_W || this.scale.height !== GAME_H) {
+        this.scale.resize(GAME_W, GAME_H);
+      }
       this.scene.restart();
+    }
+
+    /* 画布尺寸随难度变化，外层容器同步调整比例，避免画面被裁或留白 */
+    syncLayout() {
+      const gameEl = document.getElementById('game');
+      const shell = document.getElementById('shell');
+      if (gameEl) {
+        gameEl.style.maxWidth = GAME_W + 'px';
+        gameEl.style.aspectRatio = GAME_W + ' / ' + GAME_H;
+      }
+      if (shell) {
+        shell.style.maxWidth = Math.max(780, GAME_W + 60) + 'px';
+      }
     }
 
     updateModeButton() {
